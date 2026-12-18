@@ -8,7 +8,6 @@ const reviewsUrl =
   'https://www.google.com/maps/search/?api=1&query=Heath+Automotive+19A+Aviemore+Drive+Highland+Park+Auckland';
 
 const chips = [
-  '4.9★ Google (90+)',
   'WOF from $65 with service',
   'Open drop-in behind Denny’s',
   'Hours Mon–Fri 8:00am–4:30pm',
@@ -123,6 +122,14 @@ const gallerySlots = [
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Highland Park · Pakuranga</p>
+        <a class="opt-rating" href={reviewsUrl} target="_blank" rel="noopener noreferrer">
+          <span class="opt-rating__num">4.9<span>★</span></span>
+          <span class="opt-rating__txt">
+            <span class="opt-stars" aria-hidden="true">★★★★★</span>
+            <strong>90+ Google reviews</strong>
+            <small>Read what they say</small>
+          </span>
+        </a>
         <h1>WOF and servicing you can trust. Call or drop in</h1>
         <p class="lead">
           Local workshop behind Denny’s on Aviemore Drive. Quick turnaround, fair pricing, real reviews.
@@ -137,11 +144,7 @@ const gallerySlots = [
           {
             chips.map((chip) => (
               <li>
-                {chip.includes('Google') ? (
-                  <a href={reviewsUrl} rel="noopener noreferrer" target="_blank">{chip}</a>
-                ) : (
-                  chip
-                )}
+                {chip}
               </li>
             ))
           }
