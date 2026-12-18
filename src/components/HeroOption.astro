@@ -1,0 +1,83 @@
+---
+interface Props { variant: 1 | 2 | 3 | 4 }
+const { variant } = Astro.props;
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=19A+Aviemore+Drive+Highland+Park+Auckland';
+const reviewsUrl = 'https://www.google.com/maps/search/?api=1&query=Heath+Automotive+19A+Aviemore+Drive+Highland+Park+Auckland';
+const quote = 'I have been taking my car to this workshop for maintenance and repairs for over 20 years. Their staff are highly skilled, and the pricing is transparent and fair.';
+const strip = [
+  ['Their staff are highly skilled, and the pricing is transparent and fair.', 'Michael Wang'],
+  ['Mark and Boris went above and beyond to get things sorted for us.', 'Anna Williams'],
+  ['Excellent customer service, efficient and fast work done on my car.', 'Nazreen Nisha Hassan'],
+];
+const smallChips = ['WOF from $65 with service', 'Open drop-in behind Denny’s', 'Mon–Fri 8:00am–4:30pm'];
+---
+<section class={`hero hero--bleed opt opt-${variant}`} aria-label="Introduction">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="hero-slide is-active" src="/images/hero-3819.webp" alt="" width="1600" height="1066" style="object-position: 78% center" />
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Highland Park · Pakuranga</p>
+
+      {variant === 1 && (
+        <a class="opt-rating" href={reviewsUrl} target="_blank" rel="noopener noreferrer">
+          <span class="opt-rating__num">4.9<span>★</span></span>
+          <span class="opt-rating__txt">
+            <span class="opt-stars" aria-hidden="true">★★★★★</span>
+            <strong>90+ Google reviews</strong>
+            <small>Read what Highland Park says</small>
+          </span>
+        </a>
+      )}
+
+      <h1>WOF and servicing you can trust. Call or drop in</h1>
+
+      {variant === 2 && (
+        <figure class="opt-quote">
+          <div class="opt-stars" aria-hidden="true">★★★★★</div>
+          <blockquote>“{quote}”</blockquote>
+          <figcaption>
+            Michael Wang, Google review ·
+            <a href={reviewsUrl} target="_blank" rel="noopener noreferrer">4.9★ from 90+ reviews</a>
+          </figcaption>
+        </figure>
+      )}
+
+      {(variant === 1 || variant === 3 || variant === 4) && (
+        <p class="lead">Local workshop behind Denny’s on Aviemore Drive. Quick turnaround, fair pricing, real reviews.</p>
+      )}
+
+      <div class="btn-row btn-row--tight">
+        <a class="btn btn-primary" href="tel:+6495375694">Call (09) 537 5694</a>
+        <a class="btn btn-secondary btn-on-dark" href={mapsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>
+      </div>
+
+      {variant !== 3 && variant !== 4 && (
+        <ul class="chips" aria-label="Quick facts">{smallChips.map((c) => <li>{c}</li>)}</ul>
+      )}
+    </div>
+  </div>
+
+  {variant === 3 && (
+    <div class="opt-bar">
+      <div class="opt-bar__item"><strong>4.9★</strong><span>Google rating</span></div>
+      <div class="opt-bar__item"><strong>90+</strong><span>customer reviews</span></div>
+      <div class="opt-bar__item opt-bar__quote"><em>“Highly skilled, and the pricing is transparent and fair.”</em><span>Michael Wang, 20+ year customer</span></div>
+      <a class="opt-bar__item opt-bar__link" href={reviewsUrl} target="_blank" rel="noopener noreferrer"><strong>Read all reviews →</strong><span>on Google</span></a>
+    </div>
+  )}
+
+  {variant === 4 && (
+    <div class="opt-marquee" aria-label="Customer reviews">
+      <div class="opt-marquee__badge"><strong>4.9★</strong><span>90+ Google reviews</span></div>
+      <div class="opt-marquee__viewport">
+        <ul class="opt-marquee__track">
+          {[...strip, ...strip, ...strip, ...strip].map(([q, n]) => (
+            <li><span class="opt-stars" aria-hidden="true">★★★★★</span> “{q}” <b>{n}</b></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )}
+</section>

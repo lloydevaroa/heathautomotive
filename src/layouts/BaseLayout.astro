@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   currentPath?: string;
   overlayHeader?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description = 'Heath Automotive — WOF, servicing and repairs in Highland Park, Auckland. Behind Denny’s on Aviemore Drive. Call (09) 537 5694.',
   currentPath = '/',
   overlayHeader = false,
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title.includes('Heath Automotive')
@@ -67,6 +69,7 @@ const localBusiness = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1a1a1a" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     {!Astro.url.pathname.startsWith('/404') && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Heath Automotive" />

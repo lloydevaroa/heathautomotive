@@ -4,6 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const mapsUrl =
   'https://www.google.com/maps/search/?api=1&query=19A+Aviemore+Drive+Highland+Park+Auckland';
 
+const reviewsUrl =
+  'https://www.google.com/maps/search/?api=1&query=Heath+Automotive+19A+Aviemore+Drive+Highland+Park+Auckland';
+
 const chips = [
   '4.9★ Google (90+)',
   'WOF from $65 with service',
@@ -131,7 +134,17 @@ const gallerySlots = [
           >
         </div>
         <ul class="chips" aria-label="Trust highlights">
-          {chips.map((chip) => <li>{chip}</li>)}
+          {
+            chips.map((chip) => (
+              <li>
+                {chip.includes('Google') ? (
+                  <a href={reviewsUrl} rel="noopener noreferrer" target="_blank">{chip}</a>
+                ) : (
+                  chip
+                )}
+              </li>
+            ))
+          }
         </ul>
       </div>
     </div>
@@ -214,6 +227,10 @@ const gallerySlots = [
           ))
         }
       </div>
+      <p class="review-source">
+        Real reviews from real customers.
+        <a href={reviewsUrl} rel="noopener noreferrer" target="_blank">Read all 90+ reviews on Google →</a>
+      </p>
     </div>
   </section>
 
